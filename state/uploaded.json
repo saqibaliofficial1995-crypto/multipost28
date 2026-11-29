@@ -74,6 +74,21 @@
       ],
       "drive_removal": "unlinked",
       "uploaded_at": "2026-11-28T22:40:49.746055+00:00"
+    },
+    "12dCCN2j1Psv8JpGCYzbUdummgRKY0d1y": {
+      "name": "The 07 Bravest Animals Ever Caught on Camera #Shorts #BraveAnimals #HeroAnimals #CuteAnimals #ViralShorts.mp4",
+      "yt_id": "5MTGcLTPwEY",
+      "yt_url": "https://youtu.be/5MTGcLTPwEY",
+      "title": "The cat that actually works on the farm",
+      "topic": "Farm cat guardian",
+      "tags_count": 12,
+      "hashtags": [
+        "#shorts",
+        "#farmcat",
+        "#chickens"
+      ],
+      "drive_removal": "unlinked",
+      "uploaded_at": "2026-11-29T13:55:56.096333+00:00"
     }
   },
   "history": [
@@ -116,6 +131,14 @@
       "topic": "Cute pets",
       "drive_removal": "unlinked",
       "timestamp": "2026-11-28T22:40:49.746055+00:00"
+    },
+    {
+      "drive_id": "12dCCN2j1Psv8JpGCYzbUdummgRKY0d1y",
+      "yt_id": "5MTGcLTPwEY",
+      "title": "The cat that actually works on the farm",
+      "topic": "Farm cat guardian",
+      "drive_removal": "unlinked",
+      "timestamp": "2026-11-29T13:55:56.096333+00:00"
     }
   ]
 }
