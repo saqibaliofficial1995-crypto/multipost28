@@ -134,6 +134,21 @@
       ],
       "drive_removal": "unlinked",
       "uploaded_at": "2026-12-01T07:28:16.771077+00:00"
+    },
+    "18RznURjtMT7f_ZcwIGxhtYBqHjEX_1or": {
+      "name": "The Most Surprising Pet Moments Ever Caught on Camera \ud83d\udc36\ud83d\ude31 #Pets #CutePets #SurprisingPets #Dog #Cat.mp4",
+      "yt_id": "khFX_A9AbFQ",
+      "yt_url": "https://youtu.be/khFX_A9AbFQ",
+      "title": "The smartest dog trick you will ever see! #Shorts",
+      "topic": "Smart Pets",
+      "tags_count": 12,
+      "hashtags": [
+        "#shorts",
+        "#smartdog",
+        "#petlover"
+      ],
+      "drive_removal": "unlinked",
+      "uploaded_at": "2026-12-02T08:23:26.881631+00:00"
     }
   },
   "history": [
@@ -208,6 +223,14 @@
       "topic": "Wildlife encounters",
       "drive_removal": "unlinked",
       "timestamp": "2026-12-01T07:28:16.771077+00:00"
+    },
+    {
+      "drive_id": "18RznURjtMT7f_ZcwIGxhtYBqHjEX_1or",
+      "yt_id": "khFX_A9AbFQ",
+      "title": "The smartest dog trick you will ever see! #Shorts",
+      "topic": "Smart Pets",
+      "drive_removal": "unlinked",
+      "timestamp": "2026-12-02T08:23:26.881631+00:00"
     }
   ]
 }
