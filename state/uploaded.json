@@ -239,6 +239,21 @@
       ],
       "drive_removal": "unlinked",
       "uploaded_at": "2026-12-06T14:06:04.575221+00:00"
+    },
+    "123dv-VNS8nTGRO35O_K5UNNGTU0qCgcc": {
+      "name": "The Most Heroic Pet Moments Ever Caught on Camera \ud83d\udc36\ud83d\ude31 #Pets #CutePets #HeroPets #Dog #Cat.mp4",
+      "yt_id": "zkzpUimt7cE",
+      "yt_url": "https://youtu.be/zkzpUimt7cE",
+      "title": "This rescue will make you cry #Shorts",
+      "topic": "animal rescue",
+      "tags_count": 12,
+      "hashtags": [
+        "#shorts",
+        "#rescue",
+        "#dog"
+      ],
+      "drive_removal": "unlinked",
+      "uploaded_at": "2026-12-06T23:01:56.424687+00:00"
     }
   },
   "history": [
@@ -369,6 +384,14 @@
       "topic": "Wildlife encounters",
       "drive_removal": "unlinked",
       "timestamp": "2026-12-06T14:06:04.575221+00:00"
+    },
+    {
+      "drive_id": "123dv-VNS8nTGRO35O_K5UNNGTU0qCgcc",
+      "yt_id": "zkzpUimt7cE",
+      "title": "This rescue will make you cry #Shorts",
+      "topic": "animal rescue",
+      "drive_removal": "unlinked",
+      "timestamp": "2026-12-06T23:01:56.424687+00:00"
     }
   ]
 }
