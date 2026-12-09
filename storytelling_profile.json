@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "channel_num": 28,
+  "name": "Paw Pet",
+  "niche": "Heartwarming Animal Rescues",
+  "voice": "Achird",
+  "gender": "Male",
+  "pitch": 1.0,
+  "tempo": 1.05,
+  "studio_eq": true,
+  "color": "&H00FFE040&",
+  "color_name": "Bright Turquoise",
+  "font_size": 60,
+  "watermark": "@pawpet",
+  "original_audio_volume": 0.16,
+  "voiceover_volume": 1.28,
+  "style": "Read aloud in a warm, sincere, engaging male storyteller voice sharing a touching animal rescue moment:"
+}

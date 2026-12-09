@@ -44,13 +44,13 @@ jobs:
 
       - name: Verify ffmpeg
         run: |
-          which ffmpeg || (sudo apt-get update -o Acquire::ForceIPv4=true && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -o Acquire::ForceIPv4=true --no-install-recommends ffmpeg)
+          which ffmpeg || (sudo apt-get update -o Acquire::ForceIPv4=true && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -o Acquire::ForceIPv4=true --no-install-recommends ffmpeg fonts-dejavu-core)
           ffmpeg -version | head -n 1
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install google-auth google-auth-oauthlib google-api-python-client requests
+          pip install google-auth google-auth-oauthlib google-api-python-client requests edge-tts
 
       - name: Run CI Upload
         run: |

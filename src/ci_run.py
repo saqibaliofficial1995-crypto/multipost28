@@ -28,6 +28,7 @@ from src.drive_client import (
 from src.normalize import get_video_duration, normalize_video
 from src.llm_meta import generate_video_metadata
 from src.yt_client import get_youtube_service, get_channel_info, upload_video
+from src.storyteller import narrate_and_caption_video
 
 def main():
     parser = argparse.ArgumentParser()
@@ -131,7 +132,8 @@ def main():
                 continue
 
             # 4. Upload (strict safety gate inside upload_video)
-            yt_id = upload_video(yt_service, norm_path, meta, privacy_status, made_for_kids)
+            narrated_path = narrate_and_caption_video(norm_path, meta)
+            yt_id = upload_video(yt_service, narrated_path, meta, privacy_status, made_for_kids)
             print(f"[upload] Uploaded to YouTube with ID: {yt_id} (URL: https://youtu.be/{yt_id})")
 
             # 5. Remove uploaded file from Drive inbox folder
