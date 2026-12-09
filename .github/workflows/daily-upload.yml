@@ -44,7 +44,7 @@ jobs:
 
       - name: Verify ffmpeg
         run: |
-          which ffmpeg || (sudo apt-get update -o Acquire::ForceIPv4=true && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -o Acquire::ForceIPv4=true --no-install-recommends ffmpeg fonts-dejavu-core)
+          which ffmpeg || (sudo apt-get update -o Acquire::ForceIPv4=true && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -o Acquire::ForceIPv4=true --no-install-recommends ffmpeg fonts-dejavu-core fonts-liberation fonts-freefont-ttf fonts-ubuntu)
           ffmpeg -version | head -n 1
 
       - name: Install dependencies

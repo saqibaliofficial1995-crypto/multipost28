@@ -14,5 +14,27 @@
   "watermark": "@pawpet",
   "original_audio_volume": 0.16,
   "voiceover_volume": 1.28,
-  "style": "Read aloud in a warm, sincere, engaging male storyteller voice sharing a touching animal rescue moment:"
+  "style": "Read aloud in a warm, sincere, engaging male storyteller voice sharing a touching animal rescue moment:",
+  "visual": {
+    "style_label": "Rescue Documentary Pill \u2022 Liberation Serif Turquoise",
+    "caption_mode": "pill_box",
+    "font_name": "Liberation Serif",
+    "font_size": 52,
+    "primary_color": "&H00FFFFFF&",
+    "highlight_color": "&H00FFE040&",
+    "box_color": "&H66081820&",
+    "bold": true,
+    "italic": false,
+    "alignment": 2,
+    "margin_v": 370,
+    "margin_lr": 90,
+    "text_case": "sentence",
+    "words_per_chunk": 4,
+    "max_chars": 28,
+    "watermark": "Paw Pet",
+    "wm_align": 9,
+    "wm_margin_v": 125,
+    "wm_margin_lr": 55,
+    "wm_size": 28
+  }
 }

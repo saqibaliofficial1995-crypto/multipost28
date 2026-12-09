@@ -1,7 +1,8 @@
 """
 Universal Production Storytelling / Commentary Engine for YouTube Shorts.
-Loads per-channel unique voice, pitch signature, studio EQ, caption color,
-watermark, and niche acting style from `storytelling_profile.json` in repo root.
+Each channel has its own unique voice, pitch signature, studio EQ, AND completely
+unique visual caption style (font, layout mode, casing, box/outline, position,
+highlight color, and watermark placement) loaded from `storytelling_profile.json`.
 """
 import asyncio
 import base64
@@ -84,10 +85,6 @@ def _load_profile():
 
 
 def generate_storytelling_script(video_path, duration, metadata, profile, gemini_key=None, groq_key=None):
-    """
-    Generates a unique, duration-matched English storytelling/commentary script
-    from 3 video keyframes + metadata using Gemini Flash Lite (with Groq fallback).
-    """
     existing = (metadata or {}).get("commentary_script", "")
     if isinstance(existing, str) and len(existing.split()) >= 10:
         return _clean_script_for_tts(existing)
@@ -118,7 +115,6 @@ def generate_storytelling_script(video_path, duration, metadata, profile, gemini
     gkey = gemini_key or os.environ.get("GEMINI_API_KEY", "").strip()
     grkey = groq_key or os.environ.get("GROQ_API_KEY", "").strip()
 
-    # 1. Try Gemini Vision (3 keyframes)
     if gkey:
         work = tempfile.mkdtemp(prefix="story_frames_")
         try:
@@ -159,7 +155,6 @@ def generate_storytelling_script(video_path, duration, metadata, profile, gemini
         finally:
             shutil.rmtree(work, ignore_errors=True)
 
-    # 2. Fallback to Groq LLM text generation using title + description
     if grkey:
         try:
             res = requests.post(
@@ -184,7 +179,6 @@ def generate_storytelling_script(video_path, duration, metadata, profile, gemini
         except Exception:
             pass
 
-    # 3. Clean deterministic fallback
     base_hook = _clean_script_for_tts(title) or "this unforgettable moment"
     return f"Watch closely as {base_hook} unfolds right before your eyes. Sometimes the simplest moments turn out to be the most unforgettable of all."
 
@@ -348,14 +342,66 @@ def _esc_ass(text):
     return text.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
 
 
-def build_ass_subtitles(
-    word_events,
-    out_ass_path,
-    video_duration,
-    watermark="",
-    highlight_color="&H0000E5FF&",
-    font_size=60,
-):
+def _apply_case(word, text_case):
+    if text_case == "upper":
+        return word.upper()
+    elif text_case == "title":
+        return word.capitalize()
+    return word
+
+
+def build_ass_subtitles(word_events, out_ass_path, video_duration, visual_cfg=None):
+    """
+    Renders genuinely distinct visual caption + watermark styles per channel!
+    Supported `caption_mode` values:
+      - 'karaoke_pop'       : 2-3 word chunks, active word pops + bright highlight
+      - 'pill_box'          : Opaque/translucent dark pill background box (BorderStyle=3)
+      - 'cinematic_phrase'  : Clean 4-5 word documentary subtitle phrase (no pop, smooth fade)
+      - 'single_punch'      : Bold 1-2 word rapid punchy Shorts captions
+      - 'italic_story'      : Warm serif italic storytelling phrase with soft drop shadow
+      - 'clean_underline'   : Crisp modern subtitle with active word colored + underlined
+    """
+    vc = visual_cfg or {}
+    mode = vc.get("caption_mode", "karaoke_pop")
+    font_name = vc.get("font_name", "DejaVu Sans")
+    font_size = int(vc.get("font_size", 58))
+    primary_color = vc.get("primary_color", "&H00FFFFFF&")
+    highlight_color = vc.get("highlight_color", "&H0000E5FF&")
+    outline_color = vc.get("outline_color", "&H00000000&")
+    back_color = vc.get("back_color", "&H90000000&")
+    bold = -1 if vc.get("bold", True) else 0
+    italic = -1 if vc.get("italic", False) else 0
+    border_style = int(vc.get("border_style", 1))
+    outline = int(vc.get("outline", 5))
+    shadow = int(vc.get("shadow", 2))
+    alignment = int(vc.get("alignment", 2))
+    margin_v = int(vc.get("margin_v", 410))
+    margin_lr = int(vc.get("margin_lr", 90))
+    text_case = vc.get("text_case", "upper")
+    words_per_chunk = int(vc.get("words_per_chunk", 3))
+    max_chars = int(vc.get("max_chars", 22))
+
+    # Watermark customization per channel
+    watermark = vc.get("watermark", "")
+    wm_font = vc.get("wm_font", font_name)
+    wm_size = int(vc.get("wm_size", 30))
+    wm_align = int(vc.get("wm_align", 8))
+    wm_margin_v = int(vc.get("wm_margin_v", 120))
+    wm_margin_lr = int(vc.get("wm_margin_lr", 55))
+    wm_color = vc.get("wm_color", "&H66FFFFFF&")
+
+    if mode == "pill_box":
+        border_style = 3
+        outline = max(outline, 10)
+        shadow = 0
+        if outline_color == "&H00000000&":
+            outline_color = vc.get("box_color", "&H66101010&")
+    elif mode == "italic_story":
+        italic = -1
+        bold = 0
+        outline = min(outline, 3)
+        shadow = max(shadow, 4)
+
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -365,8 +411,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,DejaVu Sans,{int(font_size)},&H00FFFFFF,{highlight_color},&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,6,2,2,90,90,410,1
-Style: Watermark,DejaVu Sans,32,&H66FFFFFF,&H66FFFFFF,&H77000000,&H00000000,-1,0,0,0,100,100,1,0,1,2,1,8,40,40,120,1
+Style: Caption,{font_name},{font_size},{primary_color},{highlight_color},{outline_color},{back_color},{bold},{italic},0,0,100,100,1,0,{border_style},{outline},{shadow},{alignment},{margin_lr},{margin_lr},{margin_v},1
+Style: Watermark,{wm_font},{wm_size},{wm_color},{wm_color},&H77000000&,&H00000000&,-1,0,0,0,100,100,1,0,1,2,1,{wm_align},{wm_margin_lr},{wm_margin_lr},{wm_margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -377,46 +423,72 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         wm_end = _fmt_ass_time(max(video_duration, 1.0))
         lines.append(f"Dialogue: 0,0:00:00.00,{wm_end},Watermark,,0,0,0,,{_esc_ass(watermark)}\n")
 
+    # Build chunks according to channel's caption mode
     chunks = []
     current = []
     for ev in word_events:
         w = ev["word"].strip()
         cur_chars = sum(len(x["word"]) + 1 for x in current)
-        if current and (cur_chars + len(w) > 22):
+        if current and (cur_chars + len(w) > max_chars):
             chunks.append(current)
             current = []
         current.append(ev)
         ends_clause = w.endswith((".", "!", "?", ";", ","))
-        if len(current) >= 3 or (ends_clause and len(current) >= 2):
+        if len(current) >= words_per_chunk or (ends_clause and len(current) >= max(1, words_per_chunk - 1)):
             chunks.append(current)
             current = []
     if current:
         chunks.append(current)
 
     for chunk in chunks:
+        chunk_start = chunk[0]["start"]
         chunk_end = chunk[-1]["end"]
-        for i, active_ev in enumerate(chunk):
-            seg_start = active_ev["start"]
-            seg_end = chunk[i + 1]["start"] if (i + 1) < len(chunk) else chunk_end
-            if seg_end <= seg_start:
-                seg_end = seg_start + 0.08
-            if video_duration and seg_start >= video_duration:
-                continue
-            if video_duration and seg_end > video_duration:
-                seg_end = video_duration
+        if video_duration and chunk_start >= video_duration:
+            continue
+        if video_duration and chunk_end > video_duration:
+            chunk_end = video_duration
 
-            parts = []
-            for j, wev in enumerate(chunk):
-                wtxt = _esc_ass(wev["word"].upper())
-                if j == i:
-                    parts.append("{\\c" + highlight_color + "\\fscx108\\fscy108}" + wtxt + r"{\c&H00FFFFFF&\fscx100\fscy100}")
-                else:
-                    parts.append(wtxt)
-
-            dialogue_text = " ".join(parts)
+        if mode in ("cinematic_phrase", "italic_story"):
+            # Smooth full-phrase subtitle with subtle fade (zero karaoke flashing — documentary look!)
+            phrase = " ".join(_esc_ass(_apply_case(wev["word"], text_case)) for wev in chunk)
             lines.append(
-                f"Dialogue: 1,{_fmt_ass_time(seg_start)},{_fmt_ass_time(seg_end)},Caption,,0,0,0,,{dialogue_text}\n"
+                f"Dialogue: 1,{_fmt_ass_time(chunk_start)},{_fmt_ass_time(chunk_end)},Caption,,0,0,0,,{{\\fad(120,120)}}{phrase}\n"
             )
+        elif mode == "single_punch":
+            # Rapid punchy 1-2 word flash with pop-in scale
+            phrase = " ".join(_esc_ass(_apply_case(wev["word"], text_case)) for wev in chunk)
+            lines.append(
+                f"Dialogue: 1,{_fmt_ass_time(chunk_start)},{_fmt_ass_time(chunk_end)},Caption,,0,0,0,,{{\\c{highlight_color}\\fscx92\\fscy92\\t(0,90,\\fscx104\\fscy104)}}{phrase}\n"
+            )
+        else:
+            # Word-by-word active styling ('karaoke_pop', 'pill_box', 'clean_underline')
+            for i, active_ev in enumerate(chunk):
+                seg_start = active_ev["start"]
+                seg_end = chunk[i + 1]["start"] if (i + 1) < len(chunk) else chunk_end
+                if seg_end <= seg_start:
+                    seg_end = seg_start + 0.08
+                if video_duration and seg_start >= video_duration:
+                    continue
+                if video_duration and seg_end > video_duration:
+                    seg_end = video_duration
+
+                parts = []
+                for j, wev in enumerate(chunk):
+                    wtxt = _esc_ass(_apply_case(wev["word"], text_case))
+                    if j == i:
+                        if mode == "clean_underline":
+                            parts.append("{\\c" + highlight_color + "\\u1}" + wtxt + "{\\c" + primary_color + "\\u0}")
+                        elif mode == "pill_box":
+                            parts.append("{\\c" + highlight_color + "}" + wtxt + "{\\c" + primary_color + "}")
+                        else:
+                            parts.append("{\\c" + highlight_color + "\\fscx108\\fscy108}" + wtxt + "{\\c" + primary_color + "\\fscx100\\fscy100}")
+                    else:
+                        parts.append(wtxt)
+
+                dialogue_text = " ".join(parts)
+                lines.append(
+                    f"Dialogue: 1,{_fmt_ass_time(seg_start)},{_fmt_ass_time(seg_end)},Caption,,0,0,0,,{dialogue_text}\n"
+                )
 
     with open(out_ass_path, "w", encoding="utf-8") as f:
         f.writelines(lines)
@@ -428,14 +500,12 @@ def apply_storytelling_edit(
     commentary_script,
     voice="Aoede",
     gender="Female",
-    watermark="",
     orig_audio_vol=0.16,
     vo_audio_vol=1.28,
     base_tempo=1.05,
     pitch_shift=1.0,
     studio_eq=True,
-    highlight_color="&H0000E5FF&",
-    font_size=60,
+    visual_cfg=None,
     gemini_key=None,
     groq_key=None,
     style_prompt=None,
@@ -501,14 +571,7 @@ def apply_storytelling_edit(
             for w in word_events
         ]
 
-        build_ass_subtitles(
-            adj_words,
-            ass_path,
-            video_duration,
-            watermark=watermark,
-            highlight_color=highlight_color,
-            font_size=font_size,
-        )
+        build_ass_subtitles(adj_words, ass_path, video_duration, visual_cfg=visual_cfg)
 
         os.makedirs(os.path.dirname(os.path.abspath(output_video_path)), exist_ok=True)
 
@@ -575,7 +638,8 @@ def apply_storytelling_edit(
             os.path.abspath(output_video_path),
         ]
 
-        print(f"[storyteller] Rendering realistic narrated Short ({video_duration:.1f}s, tempo={tempo:.2f}x)...", flush=True)
+        mode_label = (visual_cfg or {}).get("caption_mode", "karaoke_pop")
+        print(f"[storyteller] Rendering Short ({video_duration:.1f}s, tempo={tempo:.2f}x, style={mode_label})...", flush=True)
         res = subprocess.run(cmd, cwd=work_dir, capture_output=True, text=True)
         if res.returncode != 0:
             raise RuntimeError(f"FFmpeg storytelling render failed:\n{res.stderr[-1500:]}")
@@ -583,7 +647,7 @@ def apply_storytelling_edit(
         out_size = os.path.getsize(output_video_path)
         final_vo_dur = vo_dur / tempo
         print(
-            f"[storyteller] Render complete! Voice={used_voice} | VO={final_vo_dur:.1f}s | Output={out_size/1024/1024:.2f}MB",
+            f"[storyteller] Render complete! Voice={used_voice} | Style={mode_label} | VO={final_vo_dur:.1f}s | Output={out_size/1024/1024:.2f}MB",
             flush=True,
         )
         return {
@@ -598,12 +662,6 @@ def apply_storytelling_edit(
 
 
 def narrate_and_caption_video(input_video_path, metadata=None, output_video_path=None):
-    """
-    Drop-in single-call hook for any channel's ci_run.py.
-    Reads `storytelling_profile.json` from repo root. If enabled, generates a unique
-    storytelling script, renders narrated + word-captioned video, and returns the
-    output path. Returns input_video_path untouched if storytelling is disabled.
-    """
     profile = _load_profile()
     if not profile.get("enabled", False):
         return input_video_path
@@ -621,20 +679,24 @@ def narrate_and_caption_video(input_video_path, metadata=None, output_video_path
     )
     print(f"[storyteller] Script: {script}", flush=True)
 
+    visual_cfg = profile.get("visual", {})
+    if "watermark" not in visual_cfg:
+        visual_cfg["watermark"] = profile.get("watermark", "")
+    if "highlight_color" not in visual_cfg:
+        visual_cfg["highlight_color"] = profile.get("color", "&H0000E5FF&")
+
     info = apply_storytelling_edit(
         input_video_path=input_video_path,
         output_video_path=output_video_path,
         commentary_script=script,
         voice=profile.get("voice", "Aoede"),
         gender=profile.get("gender", "Female"),
-        watermark=profile.get("watermark", ""),
         orig_audio_vol=float(profile.get("original_audio_volume", 0.16)),
         vo_audio_vol=float(profile.get("voiceover_volume", 1.28)),
         base_tempo=float(profile.get("tempo", 1.05)),
         pitch_shift=float(profile.get("pitch", 1.0)),
         studio_eq=bool(profile.get("studio_eq", True)),
-        highlight_color=profile.get("color", "&H0000E5FF&"),
-        font_size=int(profile.get("font_size", 60)),
+        visual_cfg=visual_cfg,
         gemini_key=gkey,
         groq_key=grkey,
         style_prompt=profile.get("style"),
