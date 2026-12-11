@@ -344,6 +344,21 @@
       ],
       "drive_removal": "unlinked",
       "uploaded_at": "2026-12-10T20:29:10.577987+00:00"
+    },
+    "1kZeVwXpclxcrxB7BioXE-UUlN3mLp2My": {
+      "name": "The Most Amazing Animal Teamwork Ever Caught on Camera \ud83e\udd81\ud83d\ude31 #Animals #Wildlife #AnimalFacts #CaughtOnCamera #Shorts.mp4",
+      "yt_id": "CN7uOwGRDNo",
+      "yt_url": "https://youtu.be/CN7uOwGRDNo",
+      "title": "Nature's most intense moments captured! #Shorts",
+      "topic": "Wildlife hunting",
+      "tags_count": 12,
+      "hashtags": [
+        "#shorts",
+        "#wildlife",
+        "#nature"
+      ],
+      "drive_removal": "unlinked",
+      "uploaded_at": "2026-12-11T21:36:48.931564+00:00"
     }
   },
   "history": [
@@ -530,6 +545,14 @@
       "topic": "animal encounters",
       "drive_removal": "unlinked",
       "timestamp": "2026-12-10T20:29:10.577987+00:00"
+    },
+    {
+      "drive_id": "1kZeVwXpclxcrxB7BioXE-UUlN3mLp2My",
+      "yt_id": "CN7uOwGRDNo",
+      "title": "Nature's most intense moments captured! #Shorts",
+      "topic": "Wildlife hunting",
+      "drive_removal": "unlinked",
+      "timestamp": "2026-12-11T21:36:48.931564+00:00"
     }
   ]
 }
