@@ -389,6 +389,21 @@
       ],
       "drive_removal": "unlinked",
       "uploaded_at": "2026-12-13T19:40:47.894581+00:00"
+    },
+    "16afYrbhJHpZhVAKrvWifz6WrZHBzjUZt": {
+      "name": "The Most Incredible Animal Builders Ever Caught on Camera \ud83e\udd81\ud83d\ude31 #Animals #Wildlife #AnimalFacts #CaughtOnCamera #Shorts.mp4",
+      "yt_id": "fkXWEa6DCjA",
+      "yt_url": "https://youtu.be/fkXWEa6DCjA",
+      "title": "Nature's most surprising engineering feats! #Shorts",
+      "topic": "Animal architecture",
+      "tags_count": 12,
+      "hashtags": [
+        "#nature",
+        "#animals",
+        "#shorts"
+      ],
+      "drive_removal": "unlinked",
+      "uploaded_at": "2026-12-14T21:53:33.268043+00:00"
     }
   },
   "history": [
@@ -599,6 +614,14 @@
       "topic": "animal speed comparison",
       "drive_removal": "unlinked",
       "timestamp": "2026-12-13T19:40:47.894581+00:00"
+    },
+    {
+      "drive_id": "16afYrbhJHpZhVAKrvWifz6WrZHBzjUZt",
+      "yt_id": "fkXWEa6DCjA",
+      "title": "Nature's most surprising engineering feats! #Shorts",
+      "topic": "Animal architecture",
+      "drive_removal": "unlinked",
+      "timestamp": "2026-12-14T21:53:33.268043+00:00"
     }
   ]
 }
