@@ -1,0 +1,45 @@
+{
+  "channel_id": "UCUcUYFjbjCln36nSRzDQL4A",
+  "channel_title": "Paw Pet",
+  "start_date": "2026-12-07",
+  "end_date": "2026-12-14",
+  "metrics": {
+    "kind": "youtubeAnalytics#resultTable",
+    "columnHeaders": [
+      {
+        "name": "views",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "estimatedMinutesWatched",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "averageViewDuration",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "subscribersGained",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "subscribersLost",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      }
+    ],
+    "rows": [
+      [
+        4255,
+        854,
+        21,
+        9,
+        1
+      ]
+    ]
+  }
+}
